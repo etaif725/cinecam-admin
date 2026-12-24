@@ -23,6 +23,6 @@ window.CINECAM_ADMIN = {
 4. Put only the public function URL in the mod `install_share.json` as `share_url`.
 5. In Auth, turn off public sign-up. Create the admin user, then set `app_metadata.role` to `cinecam_admin`.
 
-Until those three `config.js` values are filled in, the sign-in form stays on screen and does not talk to a database.
+The live admin site is already pointed at the CineCam Supabase project. Public signup stays off. Only the admin user can open the reports.
 
 For local checks, run `share_server.py` from the public site repo with `CINECAM_SUPABASE_URL` and `CINECAM_SUPABASE_ANON_KEY` set. On localhost this admin site talks to `http://127.0.0.1:8787` when `apiUrl` is empty.
