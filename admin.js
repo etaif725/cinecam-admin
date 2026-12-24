@@ -190,14 +190,14 @@ function filteredRows() {
   });
 }
 
-function renderBars(title, map, whole) {
+function renderBars(kicker, title, map, whole) {
   const names = ranked(map);
   const max = names.reduce((n, name) => Math.max(n, map[name]), 1);
   const rows = names.map((name) => {
     const width = Math.round((map[name] / max) * 100);
     return `<div class="breakRow"><span>${escapeHtml(name)}</span><b>${map[name]}</b><em>${pct(map[name], whole)}</em><div class="track"><div class="fill" style="width:${width}%"></div></div></div>`;
   }).join("");
-  return `<article class="breakCard"><small>${escapeHtml(title)}</small><h2>${escapeHtml(title)}</h2>${rows || `<p class="empty">No answers in this view.</p>`}</article>`;
+  return `<article class="breakCard"><small>${escapeHtml(kicker)}</small><h2>${escapeHtml(title)}</h2>${rows || `<p class="empty">No answers in this view.</p>`}</article>`;
 }
 
 function trendDays(rows) {
@@ -378,12 +378,12 @@ function renderDash() {
     `<article class="statTile"><span>Top start camera</span><b>${escapeHtml(topCam.name)}</b><em>${fresh.length ? topCam.count + " fresh setups · " + pct(topCam.count, fresh.length) : "No fresh setups"}</em></article>`;
   renderTrend(rows);
   document.getElementById("breaks").innerHTML =
-    renderBars("Language", langs, rows.length) +
-    renderBars("Setup path", setups, rows.length) +
-    renderBars("Version", versions, rows.length) +
-    renderBars("Input", inputs, fresh.length) +
-    renderBars("Start mode", cars, fresh.length) +
-    renderBars("Starting camera", cameras, fresh.length);
+    renderBars("Answers", "Language.", langs, rows.length) +
+    renderBars("Answers", "Setup path.", setups, rows.length) +
+    renderBars("Answers", "Version.", versions, rows.length) +
+    renderBars("Fresh setups", "Input.", inputs, fresh.length) +
+    renderBars("Fresh setups", "Start mode.", cars, fresh.length) +
+    renderBars("Fresh setups", "Starting camera.", cameras, fresh.length);
   renderCross("cameraByInput", rows, "preset", PRESET, "input", INPUT);
   renderCross("cameraByCars", rows, "preset", PRESET, "cars", CARS);
   document.getElementById("rows").innerHTML = rows.length
