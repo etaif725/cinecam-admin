@@ -143,6 +143,119 @@ function fillSelect(id, values) {
   const current = select.value;
   select.innerHTML = `<option value="">All</option>` + values.map((value) => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("");
   select.value = values.includes(current) ? current : "";
+  syncPick(select);
+}
+
+function closePicks(except) {
+  document.querySelectorAll(".pick.open").forEach((pick) => {
+    if (pick !== except) setPickOpen(pick, false);
+  });
+}
+
+function setPickOpen(pick, open) {
+  pick.classList.toggle("open", open);
+  pick.querySelector(".pickBtn").setAttribute("aria-expanded", String(open));
+  pick.querySelector(".pickList").classList.toggle("hide", !open);
+}
+
+function syncPick(select) {
+  const pick = select.closest(".pick");
+  if (!pick) return;
+  const button = pick.querySelector(".pickBtn");
+  const list = pick.querySelector(".pickList");
+  const current = select.options[select.selectedIndex];
+  button.textContent = current ? current.textContent : "All";
+  list.innerHTML = "";
+  [...select.options].forEach((option) => {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.setAttribute("role", "option");
+    item.dataset.value = option.value;
+    item.textContent = option.textContent;
+    item.setAttribute("aria-selected", String(option.value === select.value));
+    item.addEventListener("click", () => {
+      select.value = option.value;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      syncPick(select);
+      setPickOpen(pick, false);
+      button.focus();
+    });
+    list.appendChild(item);
+  });
+}
+
+function enhanceSelect(select) {
+  if (!select || select.closest(".pick")) {
+    if (select) syncPick(select);
+    return;
+  }
+  const pick = document.createElement("div");
+  pick.className = "pick";
+  select.parentNode.insertBefore(pick, select);
+  pick.appendChild(select);
+  select.classList.add("pickNative");
+  select.tabIndex = -1;
+  select.setAttribute("aria-hidden", "true");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "pickBtn";
+  button.id = select.id + "Btn";
+  button.setAttribute("aria-haspopup", "listbox");
+  button.setAttribute("aria-expanded", "false");
+  const list = document.createElement("div");
+  list.className = "pickList hide";
+  list.id = select.id + "List";
+  list.setAttribute("role", "listbox");
+  button.setAttribute("aria-controls", list.id);
+  pick.append(button, list);
+  const label = select.closest("label");
+  if (label) label.htmlFor = button.id;
+  button.addEventListener("click", () => {
+    const open = !pick.classList.contains("open");
+    closePicks(pick);
+    setPickOpen(pick, open);
+    if (open) {
+      const selected = list.querySelector('[aria-selected="true"]') || list.querySelector("button");
+      if (selected) selected.focus();
+    }
+  });
+  button.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      closePicks(pick);
+      setPickOpen(pick, true);
+      const selected = list.querySelector('[aria-selected="true"]') || list.querySelector("button");
+      if (selected) selected.focus();
+    }
+  });
+  list.addEventListener("keydown", (event) => {
+    const items = [...list.querySelectorAll("button")];
+    const index = items.indexOf(document.activeElement);
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setPickOpen(pick, false);
+      button.focus();
+    } else if (event.key === "ArrowDown") {
+      event.preventDefault();
+      (items[index + 1] || items[0]).focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      (items[index - 1] || items[items.length - 1]).focus();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      items[0].focus();
+    } else if (event.key === "End") {
+      event.preventDefault();
+      items[items.length - 1].focus();
+    }
+  });
+  syncPick(select);
+}
+
+function enhanceFilters() {
+  ["filterLang", "filterInput", "filterSetup", "filterVersion"].forEach((id) => {
+    enhanceSelect(document.getElementById(id));
+  });
 }
 
 function currentFilters() {
@@ -639,8 +752,15 @@ document.getElementById("rangeChips").onclick = (event) => {
   [...document.querySelectorAll("#rangeChips button")].forEach((item) => item.classList.toggle("active", item === button));
   renderDash();
 };
+enhanceFilters();
 ["filterLang", "filterInput", "filterSetup", "filterVersion"].forEach((id) => {
   document.getElementById(id).onchange = renderDash;
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".pick")) closePicks();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closePicks();
 });
 document.getElementById("recordSearch").oninput = renderDash;
 document.getElementById("closeRecord").onclick = () => recordDialog.close();
