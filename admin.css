@@ -1,0 +1,253 @@
+@font-face{font-family:Poster;src:url(fonts/barlow-condensed/BarlowCondensed_700Bold_Italic.ttf)}
+@font-face{font-family:DM;src:url(fonts/dm-sans/DMSans_400Regular.ttf)}
+@font-face{font-family:DM;src:url(fonts/dm-sans/DMSans_700Bold.ttf);font-weight:bold}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:16px/1.55 DM,Arial,sans-serif;color:#fff;background:var(--night);--night:#051310;--panel:#102d25;--pink:#ff6268;--gold:#ffda99;--aqua:#96efc5;--line:#e0ffdf30}
+body.classic{--night:#0a0814;--panel:#20172f;--pink:#ff2995;--gold:#75efff;--aqua:#66f5e7;--line:#ffffff32}
+body.newyear{--night:#071018;--panel:#122433;--pink:#ffd56a;--gold:#9be7ff;--aqua:#b8f3ff;--line:#d7f6ff30}
+button,a,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;font-weight:bold;background:var(--panel);border:1px solid var(--line);padding:10px 16px;border-radius:25px}
+button:hover,button.active,select:focus,input:focus{border-color:var(--aqua);color:var(--aqua)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--aqua)}
+button.active{box-shadow:inset 0 0 0 1px var(--aqua)}
+button:disabled{opacity:.55;cursor:default}
+.pill{background:var(--pink);color:#140919;border:0}
+.pill:hover{background:#fff;color:#171227}
+.hide{display:none !important}
+.wordmark{display:block;width:148px}
+.keep{white-space:nowrap}
+body.signed-out .appBar{display:none}
+body.signed-out{min-height:100vh}
+.authScreen{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(420px,.85fr)}
+.authBrand{position:relative;overflow:hidden;padding:28px 40px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:100vh;background:
+  radial-gradient(70% 38% at 58% 68%, color-mix(in srgb, var(--pink) 48%, transparent), transparent 66%),
+  radial-gradient(52% 32% at 22% 72%, color-mix(in srgb, var(--gold) 42%, transparent), transparent 64%),
+  linear-gradient(180deg, #041612 0%, color-mix(in srgb, var(--aqua) 22%, #0c2a24) 36%, color-mix(in srgb, var(--gold) 28%, #1a3d32) 58%, color-mix(in srgb, var(--pink) 18%, #163028) 74%, #071814 100%)}
+.authScene{position:absolute;inset:0;pointer-events:none}
+.authSkyline,.authPalm,.authLamp{
+  position:absolute;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat
+}
+.authSkyline{
+  left:-8%;
+  width:124%;
+  bottom:10%;
+  height:38%;
+  background:#031410;
+  opacity:.88;
+  -webkit-mask-image:url("media/skyline.png");
+  mask-image:url("media/skyline.png");
+  -webkit-mask-size:100% auto;
+  mask-size:100% auto;
+  -webkit-mask-position:center bottom;
+  mask-position:center bottom
+}
+.authPalm{
+  bottom:10%;
+  aspect-ratio:2/3;
+  background:#020806;
+  -webkit-mask-image:url("media/palm.png");
+  mask-image:url("media/palm.png");
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  -webkit-mask-position:center bottom;
+  mask-position:center bottom
+}
+.authPalmFar{left:40%;height:42%;opacity:.5;transform:scaleX(-1)}
+.authPalmLeft{left:2%;height:64%}
+.authPalmRight{right:0;height:74%;transform:scaleX(-1)}
+.authLamp{
+  left:48%;
+  bottom:11%;
+  height:26%;
+  aspect-ratio:2/3;
+  background:#020806;
+  -webkit-mask-image:url("media/lamp.png");
+  mask-image:url("media/lamp.png");
+  -webkit-mask-size:contain;
+  mask-size:contain;
+  -webkit-mask-position:center bottom;
+  mask-position:center bottom
+}
+.authGround{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:22%;
+  background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--night) 88%, #000) 42%, color-mix(in srgb, var(--night) 70%, #000))
+}
+.authBrand:after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg, transparent 0%, transparent 42%, color-mix(in srgb, var(--night) 80%, transparent) 78%, color-mix(in srgb, var(--night) 94%, #000) 100%),
+  linear-gradient(90deg, color-mix(in srgb, var(--night) 40%, transparent), transparent 48%)}
+body.classic .authBrand{
+  background:
+    radial-gradient(78% 42% at 62% 70%, color-mix(in srgb, var(--pink) 42%, transparent), transparent 64%),
+    radial-gradient(58% 36% at 24% 74%, color-mix(in srgb, var(--gold) 28%, transparent), transparent 62%),
+    linear-gradient(180deg, #0a0814 0%, #1b1230 40%, #2a1640 64%, #120a1c 82%, #0a0814 100%)
+}
+body.newyear .authBrand{
+  background:
+    radial-gradient(78% 42% at 62% 70%, color-mix(in srgb, var(--pink) 38%, transparent), transparent 64%),
+    radial-gradient(58% 36% at 24% 74%, color-mix(in srgb, var(--gold) 32%, transparent), transparent 62%),
+    linear-gradient(180deg, #071018 0%, #122433 40%, #1a3348 64%, #0b1822 82%, #071018 100%)
+}
+.authBrandTop,.authLockup{display:flex;align-items:center}
+.authBrandTop{position:relative;z-index:1;justify-content:space-between;gap:16px}
+.authLockup{gap:14px;min-width:0}
+.authAdmin,.brandAdmin{font:bold 12px/1 monospace;letter-spacing:1.8px;text-transform:uppercase;color:var(--aqua);white-space:nowrap}
+.authBrand .seasonBtn{background:#04110dcc;backdrop-filter:blur(12px);white-space:nowrap}
+.authBrandInner{position:relative;z-index:1;width:min(100%,36rem)}
+.authKicker{margin:0 0 10px;font:bold 12px/1.2 monospace;letter-spacing:1.8px;text-transform:uppercase;color:var(--aqua)}
+.authBrand h1{font-size:clamp(56px,7vw,104px);margin:0 0 18px}
+.authLead{margin:0 0 16px;font-size:clamp(17px,1.4vw,22px);line-height:1.45;color:#e7f3ec;max-width:none;text-wrap:pretty}
+.authNote{margin:0;color:#cfe4d8;font-size:14px;line-height:1.45}
+.authPanel{display:flex;align-items:center;justify-content:center;padding:48px 56px;background:
+  radial-gradient(80% 50% at 80% 0%, color-mix(in srgb, var(--pink) 16%, transparent), transparent 58%),
+  linear-gradient(180deg, color-mix(in srgb, var(--panel) 70%, var(--night)), var(--night))}
+.authForm{width:min(100%,460px);padding:32px 30px 28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg, color-mix(in srgb, var(--panel) 88%, #000), var(--night) 82%);box-shadow:0 24px 60px #0005}
+.authForm h2{font-family:Poster,Impact,sans-serif;font-size:clamp(42px,4vw,58px);font-weight:400;text-transform:uppercase;letter-spacing:-.028em;line-height:.9;margin:0 0 12px}
+.authCopy{margin:0 0 10px;color:#d5e4dc;font-size:16px}
+.authForm .authNote{margin:0 0 26px}
+.authForm label{display:block;margin:0 0 8px;font:bold 12px/1.2 monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--aqua)}
+.authForm input{width:100%;padding:15px 16px;border-radius:16px;border:1px solid var(--line);background:#ffffff0d;color:#fff;margin:0 0 18px}
+.authForm input:focus{outline:2px solid var(--aqua);border-color:var(--aqua)}
+.passHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.passHead label{margin:0}
+.passField{position:relative;margin:8px 0 22px}
+.passField input{margin:0;padding-right:84px}
+.passField .textBtn{position:absolute;right:10px;top:50%;transform:translateY(-50%);padding:6px 10px;border:0;background:transparent;color:var(--aqua)}
+.textBtn{border:0;background:transparent;padding:0;color:var(--aqua);font-weight:700}
+.textBtn:hover{color:#fff}
+.authSubmit{width:100%;padding:15px 18px;border-radius:999px;font-size:16px;letter-spacing:.2px}
+.backBtn{display:block;margin-top:16px}
+.err{margin:14px 0 0;color:var(--pink);overflow-wrap:anywhere}
+.err:empty{display:none;margin:0}
+.appBar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:#04110de8;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.who,small{font:bold 12px/1.2 monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--aqua)}
+.brand strong{font-size:15px;white-space:nowrap}
+.who{margin:0;color:#d5e4dc;letter-spacing:.4px;text-transform:none;font:600 14px DM,Arial,sans-serif}
+.barActions{display:flex;gap:8px}
+.shell{width:min(100% - 48px,1760px);margin:0 auto;padding:28px 0 56px}
+.pageHead{margin:0 0 28px}
+h1,h2{font-family:Poster,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.028em;margin:8px 0 12px;line-height:.92}
+h1{font-size:clamp(42px,6vw,84px)}
+h2{font-size:clamp(28px,3.2vw,48px)}
+em{font-style:normal;color:var(--pink)}
+.lead,p{margin:0;max-width:none;color:#d5e4dc}
+.lead{font-size:clamp(16px,1.3vw,20px);max-width:72rem}
+.card,.statTile,.breakCard{background:linear-gradient(135deg,var(--panel),var(--night) 78%);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px #0003}
+.viewTabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.dashHead,.cardHead,.recordHead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.dashHead{margin:0 0 20px}
+.dashActions,.chipRow{display:flex;flex-wrap:nowrap;gap:8px}
+.filterBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;align-items:end;margin-bottom:16px}
+.chipRow{grid-column:1/-1}
+.filterBar label,.searchLabel{margin:0;display:block;font-size:13px;letter-spacing:.4px;color:var(--aqua)}
+.filterBar select,.searchLabel input{width:100%;margin-top:6px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:#ffffff08;color:inherit}
+.chipRow button{white-space:nowrap}
+.card{padding:24px 26px}
+.insightCard,.trendCard,.tableCard{margin-bottom:14px}
+.insightCard ul{margin:0;padding-left:1.2em;color:#d5e4dc}
+.insightCard li{margin:0 0 10px}
+.insightCard li:last-child{margin:0}
+.statGrid,.breakGrid,.crossGrid{display:grid;gap:14px}
+.statGrid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
+.statTile{padding:22px 24px;min-width:0}
+.statTile span,.breakCard small,.cardHead small,.insightCard>small,.trendCard small,.tableCard>small{display:block;font:bold 12px monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--aqua)}
+.statTile b{display:block;margin-top:10px;font-family:Poster,Impact,sans-serif;font-size:clamp(28px,2.4vw,46px);line-height:.9;font-weight:400;white-space:nowrap}
+.statTile em,.cardHead p,#trendNote{display:block;margin-top:8px;font-style:normal;color:#d5e4dc;font-size:14px}
+.cardHead p{margin:0;text-align:right}
+.breakGrid{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}
+.breakCard{padding:22px 24px}
+.breakRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px;margin:12px 0}
+.breakRow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.breakRow b,.breakRow em{color:var(--gold);font:700 13px monospace;font-style:normal}
+.breakRow em{color:#d5e4dc}
+.track{grid-column:1/-1;height:8px;border-radius:99px;background:#ffffff14;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--gold))}
+.trendChart{display:flex;align-items:flex-end;gap:8px;min-height:180px;padding-top:12px;overflow:auto}
+.trendCol{flex:1 0 42px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:42px}
+.trendCol b{font:700 12px monospace;color:var(--gold)}
+.trendBar{width:100%;max-width:42px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--gold),var(--pink));min-height:4px}
+.trendCol span{font:600 11px/1.2 monospace;color:#d5e4dc;text-align:center}
+.crossGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:14px}
+.tableWrap{overflow:auto}
+.tableCard table,.crossGrid table{width:100%;border-collapse:collapse}
+.tableCard > .tableWrap > table{min-width:860px}
+.crossGrid .tableCard,.crossGrid .tableWrap,.crossGrid table{min-width:0;max-width:100%}
+.crossGrid table{width:100%}
+.tableCard th,.crossGrid th{font:bold 12px monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--aqua)}
+.tableCard td,.tableCard th,.crossGrid td,.crossGrid th{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tableCard td,.crossGrid td{color:#eee}
+.tableCard tbody tr{cursor:pointer}
+.tableCard tbody tr:hover td{background:#ffffff08}
+.empty{margin:8px 0 0;color:#d5e4dc}
+#recordDialog{width:min(92vw,760px);padding:28px;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:20px}
+#recordDialog::backdrop{background:#020806cc}
+#recordDialog p{max-width:none;margin:0 0 18px}
+#recordFields{display:grid;grid-template-columns:180px 1fr;gap:10px 16px;margin:0}
+#recordFields dd.reportBlock{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.45 Consolas,monospace;color:#e7f3ec}
+#recordFields dt{font:bold 12px monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--aqua)}
+#recordFields dd{margin:0;color:#eee}
+@media(max-width:980px){
+  body.signed-out{min-height:100dvh}
+  .authScreen{grid-template-columns:1fr;grid-template-rows:1fr;min-height:100dvh}
+  .authBrand,.authPanel{grid-area:1/1}
+  .authBrand{min-height:100dvh;padding:16px 18px 18px;gap:12px;justify-content:flex-start}
+  .authBrandInner{display:none}
+  .authBrand{
+    background:
+      radial-gradient(90% 42% at 58% 62%, color-mix(in srgb, var(--pink) 46%, transparent), transparent 68%),
+      radial-gradient(70% 36% at 22% 70%, color-mix(in srgb, var(--gold) 40%, transparent), transparent 66%),
+      linear-gradient(180deg, #041612 0%, color-mix(in srgb, var(--aqua) 22%, #0c2a24) 28%, color-mix(in srgb, var(--gold) 26%, #1a3d32) 52%, color-mix(in srgb, var(--pink) 20%, #163028) 74%, #0a221c 100%)
+  }
+  .authBrand:after{background:linear-gradient(180deg, color-mix(in srgb, var(--night) 22%, transparent) 0%, transparent 16%, transparent 72%, color-mix(in srgb, var(--night) 28%, transparent) 100%)}
+  .authSkyline{left:-18%;width:136%;height:46%;bottom:0}
+  .authPalmFar{left:34%;bottom:0;height:62%;opacity:.5}
+  .authPalmLeft{left:-18%;top:auto;bottom:0;height:92%}
+  .authPalmRight{right:-20%;top:auto;bottom:0;height:100%}
+  .authLamp{left:44%;bottom:0;height:38%}
+  .authGround{height:16%;opacity:.45}
+  body.classic .authBrand{
+    background:
+      radial-gradient(90% 42% at 62% 64%, color-mix(in srgb, var(--pink) 40%, transparent), transparent 66%),
+      radial-gradient(70% 36% at 24% 72%, color-mix(in srgb, var(--gold) 26%, transparent), transparent 64%),
+      linear-gradient(180deg, #0a0814 0%, #1b1230 34%, #2a1640 62%, #1a1028 100%)
+  }
+  body.newyear .authBrand{
+    background:
+      radial-gradient(90% 42% at 62% 64%, color-mix(in srgb, var(--pink) 36%, transparent), transparent 66%),
+      radial-gradient(70% 36% at 24% 72%, color-mix(in srgb, var(--gold) 30%, transparent), transparent 64%),
+      linear-gradient(180deg, #071018 0%, #122433 34%, #1a3348 62%, #0d1c28 100%)
+  }
+  .authPanel{position:relative;z-index:2;min-height:100dvh;padding:78px 14px 16px;align-items:flex-start;background:transparent}
+  .authForm{width:100%;padding:22px 18px 18px;background:linear-gradient(160deg, color-mix(in srgb, var(--panel) 92%, #000), color-mix(in srgb, var(--night) 88%, #000) 82%)}
+  .authForm h2{font-size:clamp(40px,12vw,52px)}
+  .authForm .authNote{margin:0 0 16px}
+  .authForm input{margin:0 0 14px;padding:13px 14px}
+  .passField{margin:8px 0 16px}
+}
+@media(max-width:1280px){
+  .statGrid,.breakGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .statTile b{white-space:normal}
+}
+@media(max-width:760px){
+  .appBar{padding:12px 16px;flex-wrap:nowrap;gap:10px}
+  .brand{flex:1;min-width:0;gap:8px}
+  .brand .wordmark{width:92px}
+  .brand strong{display:none}
+  .barActions{flex-shrink:0}
+  .barActions button{padding:8px 12px}
+  .authBrandTop{align-items:center}
+  .authLockup .wordmark{width:118px}
+  .shell{width:min(100% - 24px,1760px);padding-top:18px}
+  .statGrid,.breakGrid,.crossGrid,.filterBar{grid-template-columns:1fr}
+  .dashHead,.cardHead,.recordHead{flex-direction:column;align-items:flex-start}
+  .cardHead p{text-align:left}
+  .chipRow{flex-wrap:wrap}
+  #recordFields{grid-template-columns:1fr}
+}

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>CineCam Admin · Sign in</title>
+  <link rel="stylesheet" href="admin.css?v=16">
+</head>
+<body class="signed-out">
+  <header class="appBar">
+    <div class="brand">
+      <img class="wordmark" src="media/xlogo.png" alt="CineCam">
+      <span class="brandAdmin">Admin</span>
+      <strong id="appTitle">Install reports</strong>
+    </div>
+    <p id="who" class="who hide"></p>
+    <div class="barActions">
+      <button id="seasonDash" class="seasonBtn" type="button">Christmas</button>
+      <button id="signOut" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <section id="loginScreen" class="authScreen">
+    <div class="authBrand">
+      <div class="authScene" aria-hidden="true">
+        <div class="authSkyline"></div>
+        <div class="authPalm authPalmFar"></div>
+        <div class="authPalm authPalmLeft"></div>
+        <div class="authLamp"></div>
+        <div class="authPalm authPalmRight"></div>
+        <div class="authGround"></div>
+      </div>
+      <div class="authBrandTop">
+        <div class="authLockup">
+          <img class="wordmark" src="media/xlogo.png" alt="CineCam">
+          <span class="authAdmin">Admin</span>
+        </div>
+        <button id="seasonAuth" class="seasonBtn" type="button">Christmas</button>
+      </div>
+      <div class="authBrandInner">
+        <h1>CineCam <em>reports.</em></h1>
+        <p class="authLead">Read the install answers and bug reports players chose <span class="keep">to send</span>.</p>
+        <p class="authNote">Reports are stored in English, whichever language the player uses in the mod.</p>
+      </div>
+    </div>
+
+    <div class="authPanel">
+      <form id="login" class="authForm">
+        <p class="authKicker">Account</p>
+        <h2>Sign in</h2>
+        <p class="authCopy">Enter your admin email and password.</p>
+        <p class="authNote">Install answers and bug reports stay in English, even if the mod is set to another language.</p>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" inputmode="email" required>
+
+        <div class="passHead">
+          <label for="password">Password</label>
+          <button id="forgotOpen" class="textBtn" type="button">Forgot password</button>
+        </div>
+        <div class="passField">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button id="togglePass" class="textBtn" type="button" aria-pressed="false">Show</button>
+        </div>
+
+        <button id="signInBtn" class="pill authSubmit" type="submit">Sign in</button>
+        <p id="loginErr" class="err" role="status"></p>
+      </form>
+
+      <form id="resetForm" class="authForm hide">
+        <p class="authKicker">Account</p>
+        <h2>Reset password</h2>
+        <p class="authCopy">Enter the admin email and we will send a reset link.</p>
+        <label for="resetEmail">Email</label>
+        <input id="resetEmail" name="resetEmail" type="email" autocomplete="username" inputmode="email" required>
+        <button id="resetBtn" class="pill authSubmit" type="submit">Send reset link</button>
+        <button id="resetBack" class="textBtn backBtn" type="button">Back to sign in</button>
+        <p id="resetErr" class="err" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <main id="dash" class="shell hide" aria-live="polite">
+    <div class="viewTabs" role="tablist" aria-label="Report type">
+      <button id="viewInstall" class="active" type="button" role="tab" aria-selected="true">Install reports</button>
+      <button id="viewBugs" type="button" role="tab" aria-selected="false">Bug reports</button>
+    </div>
+
+    <section id="installDash">
+    <div class="pageHead">
+      <div>
+        <small>Anonymous shares</small>
+        <h1>Install <em>reports.</em></h1>
+        <p class="lead">Players who agreed to share their answers. Filter the view, read the mix, then open any record. Reports are stored in English, whichever language the player uses in the mod.</p>
+      </div>
+    </div>
+
+    <div class="dashHead">
+      <div>
+        <small id="dashStamp">Live report</small>
+        <h2>What the shares say.</h2>
+      </div>
+      <div class="dashActions">
+        <button id="refreshDash" type="button">Refresh</button>
+        <button id="exportCsv" type="button">Export CSV</button>
+      </div>
+    </div>
+
+    <div class="filterBar" id="filters">
+      <div class="chipRow" id="rangeChips" role="group" aria-label="Date range">
+        <button type="button" data-range="all" class="active">All time</button>
+        <button type="button" data-range="30">30 days</button>
+        <button type="button" data-range="7">7 days</button>
+        <button type="button" data-range="1">Today</button>
+      </div>
+      <label>Language <select id="filterLang"><option value="">All</option></select></label>
+      <label>Input <select id="filterInput"><option value="">All</option></select></label>
+      <label>Setup <select id="filterSetup"><option value="">All</option><option value="answered">Answered setup</option><option value="kept">Kept last settings</option></select></label>
+      <label>Version <select id="filterVersion"><option value="">All</option></select></label>
+    </div>
+
+    <div class="card insightCard">
+      <small>Readout</small>
+      <h2>The short report.</h2>
+      <ul id="insights"></ul>
+    </div>
+
+    <div class="statGrid" id="totals"></div>
+
+    <div class="card trendCard">
+      <div class="cardHead">
+        <div>
+          <small>Volume</small>
+          <h2>Shares over time.</h2>
+        </div>
+        <p id="trendNote"></p>
+      </div>
+      <div id="trend" class="trendChart" role="img" aria-label="Shared installs by day"></div>
+    </div>
+
+    <div class="breakGrid" id="breaks"></div>
+
+    <div class="crossGrid">
+      <article class="card tableCard">
+        <small>Fresh setups</small>
+        <h2>Camera by input.</h2>
+        <div class="tableWrap" id="cameraByInput"></div>
+      </article>
+      <article class="card tableCard">
+        <small>Fresh setups</small>
+        <h2>Camera by start mode.</h2>
+        <div class="tableWrap" id="cameraByCars"></div>
+      </article>
+    </div>
+
+    <div class="card tableCard">
+      <div class="cardHead">
+        <div>
+          <small>Every share in this view</small>
+          <h2>Record log.</h2>
+        </div>
+        <label class="searchLabel">Find <input id="recordSearch" type="search" placeholder="Language, camera, version"></label>
+      </div>
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr><th>When</th><th>Version</th><th>Setup</th><th>Language</th><th>Input</th><th>Start mode</th><th>Camera</th><th></th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+    </section>
+
+    <section id="bugDash" class="hide">
+      <div class="pageHead">
+        <div>
+          <small>Manual submits only</small>
+          <h1>Bug <em>reports.</em></h1>
+          <p class="lead">Players who saved a session in Debug and then chose to send it. Nothing arrives here unless they submit. The session text is stored in English, whichever language the player uses in the mod.</p>
+        </div>
+      </div>
+      <div class="dashHead">
+        <div>
+          <small id="bugStamp">Live report</small>
+          <h2>What the sessions say.</h2>
+        </div>
+        <div class="dashActions">
+          <button id="refreshBugs" type="button">Refresh</button>
+        </div>
+      </div>
+      <div class="statGrid" id="bugTotals"></div>
+      <div class="card tableCard">
+        <div class="cardHead">
+          <div>
+            <small>Every submitted session</small>
+            <h2>Bug log.</h2>
+          </div>
+          <label class="searchLabel">Find <input id="bugSearch" type="search" placeholder="Version, camera, error"></label>
+        </div>
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr><th>When</th><th>Version</th><th>Language</th><th>Input</th><th>Camera</th><th>Session</th><th>Errors</th><th></th></tr>
+            </thead>
+            <tbody id="bugRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="recordDialog" aria-labelledby="recordTitle">
+    <div class="recordHead">
+      <div>
+        <small>Install share</small>
+        <h2 id="recordTitle">Record report.</h2>
+      </div>
+      <button id="closeRecord" type="button">Close</button>
+    </div>
+    <p id="recordLead"></p>
+    <dl id="recordFields"></dl>
+  </dialog>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js?v=3"></script>
+  <script src="admin.js?v=11"></script>
+</body>
+</html>
